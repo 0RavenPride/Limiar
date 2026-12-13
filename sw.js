@@ -1,5 +1,5 @@
 /* Service worker do Limiar: guarda o app para funcionar sem internet. */
-const CACHE='limiar-9ebeaee128';
+const CACHE='limiar-a811877edb';
 const ARQUIVOS=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
